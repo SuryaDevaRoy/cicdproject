@@ -1,1 +1,26 @@
+pipeline {
+    agent any
+
+    stages {
+        stage('cleanworkspace') {
+            steps {
+              cleanWs()
+            }
+        }
+        
+        stage('checkout from SCM') {
+            steps {
+                git branch:'main'
+                credentialsId:'github'
+                url:'https://github.com/SuryaDevaRoy/cicdproject'
+            }
+        }
+       
+        stage('Test app') {
+            steps {
+               sh 'mvn clean '
+            }
+        }
+    }
+
 
