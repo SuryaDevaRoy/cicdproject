@@ -1,5 +1,9 @@
 pipeline {
     agent any
+    tools {
+        jdk 'java17'
+        maven 'maven3'
+    }
 
     stages {
         stage('cleanworkspace') {
@@ -10,17 +14,18 @@ pipeline {
         
         stage('checkout from SCM') {
             steps {
-                git branch:'main'
-                credentialsId:'github'
-                url:'https://github.com/SuryaDevaRoy/cicdproject'
+                git branch: 'main',
+                    credentialsId: 'github',
+                    url: 'https://github.com/SuryaDevaRoy/cicdproject'
             }
         }
        
         stage('Test app') {
             steps {
-               sh 'mvn clean '
+               dir('register-app-main') {
+                   sh 'mvn clean test'
+               }
             }
         }
     }
-
-
+}
